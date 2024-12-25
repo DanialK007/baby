@@ -84,6 +84,12 @@ const songs = [
       src: "/music/The Walters -- I Love You So.mp3",
       img: "/album/i_love_you_so.jpg",
     },
+    {
+      title: "All of me",
+      artist: "John Legend",
+      src: "/music/John Legend - All of Me (Official Video).mp3",
+      img: "/album/all_of_me.jpg",
+    },
   ];
 
   export default songs;

@@ -90,8 +90,7 @@ function Music() {
       <audio
         ref={audioRef}
         src={songs[currentSongIndex].src}
-        loop
-        onEnded={() => setIsPlaying(false)}
+        onEnded={handleNext} // Automatically move to the next song when the current one ends
       ></audio>
 
       {/* Music playlist */}

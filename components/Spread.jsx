@@ -26,21 +26,21 @@ const Spread = () => {
   return (
     <div ref={boxRef} className="flex gap-12 pb-10">
       <div className="spreadAppear1 flex items-center justify-center size-32 md:size-52 lg:size-64 group active:-scale-x-100 relative bg-white border-4 border-b-[20px] md:border-b-[30px] lg:border-8 lg:border-b-[40px] border-white shadow-xl hover:shadow-black/10 shadow-black/5 hover:scale-105 hover:rotate-[-7deg] duration-300 -rotate-6">
-        <div className="md:text-2xl -scale-x-100 italic lg:text-3xl">Kaung Khant Kyaw</div>
+        <div className="md:text-2xl -scale-x-100 italic lg:text-3xl pointer-events-none">Kaung Khant Kyaw</div>
         
         <img
           src="img/kcube.jpeg"
           alt=""
-          className="absolute inset-0 size-full object-cover object-bottom group-active:opacity-0 duration-200"
+          className="absolute inset-0 bg-green-900 pointer-events-none size-full object-cover object-bottom group-active:opacity-0 duration-200"
         />
       </div>
       <div className="spreadAppear2 flex items-center justify-center size-32 md:size-52 lg:size-64 group active:-scale-x-100 relative bg-white border-4 border-b-[20px] md:border-b-[30px] lg:border-8 lg:border-b-[40px] border-white shadow-xl hover:shadow-black/10 shadow-black/5 hover:scale-105 hover:rotate-6 duration-300 rotate-3">
-        <div className="md:text-2xl -scale-x-100 italic lg:text-3xl">Wint Thandar Htun</div>
+        <div className="md:text-2xl -scale-x-100 italic lg:text-3xl pointer-events-none">Wint Thandar Htun</div>
         
         <img
           src="img/babe.jpeg"
           alt=""
-          className="absolute inset-0 size-full object-cover group-active:opacity-0 duration-200"
+          className="absolute inset-0 bg-green-900 pointer-events-none size-full object-cover group-active:opacity-0 duration-200"
         />
       </div>
     </div>
