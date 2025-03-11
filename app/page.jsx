@@ -5,44 +5,23 @@ import Header from "@/components/Header";
 import Letter from "@/components/Letter";
 import Music from "@/components/Music";
 import Spread from "@/components/Spread";
+import Card from "@/components/ui/Card";
 import TextRevealByWord from "@/components/ui/text-reveal";
 import ZoomIn from "@/components/ZoomIn";
-import Image from "next/image";
-
-function Card({ text, image, className }) {
-  return (
-    <div
-      className={`flex hover:z-10 items-center justify-center size-52 lg:size-64 group active:-scale-x-100 relative bg-white border-4 border-b-[20px] md:border-b-[30px] lg:border-8 lg:border-b-[40px] border-white shadow-xl hover:shadow-black/10 shadow-black/5 hover:scale-105 duration-300 ${className}`}
-    >
-      <div className="md:text-xl -scale-x-100 italic lg:text-2xl font-dancing">
-        {text}
-      </div>
-
-      <Image
-        src={image}
-        alt=""
-        layout="fill"
-        objectFit="cover"
-        // quality={10} // Reduce quality for optimization
-        className="absolute inset-0 size-full group-active:opacity-0 duration-200 bg-green-900 pointer-events-none"
-      />
-    </div>
-  );
-}
+import photoList from "@/public/photoList";
 
 export default function Home() {
   return (
-    <>
-      <Music />
+    <div className="bg-green-50 text-blue-950">
 
       <Header />
 
       {/* hero */}
       <div className="py-44 relative lg:h-screen bg- [url(/snow.png)] font-dancing flex flex-col items-center justify-center">
         <Spread />
-        <div className="text-5xl lg:text-7xl font-semibold">Koko & Babe</div>
-        <div className="text-2xl lg:text-4xl">Kcube & GuGu</div>
-        <div className="absolute top-0 left-0 bg-[url(/snow.png)] w-full h-full -z-10 -hue-rotate-30 opacity-60 saturate-150"></div>
+        <div className="relative z-10 text-5xl lg:text-7xl font-semibold">Koko & Babe</div>
+        <div className="relative z-10 text-2xl lg:text-4xl">Kcube & GuGu</div>
+        <div className="absolute top-0 left-0 bg-[url(/snow.png)] w-full h-full z-0 -hue-rotate-30 opacity-60 saturate-150"></div>
       </div>
 
       <div className="h-scre en hidden flex items-center justify-center">
@@ -218,90 +197,15 @@ export default function Home() {
 
       <div className="min-h-screen pb-20">
         <div className="grid grid-cols-2 md:grid-cols-4 max-w-6xl mx-auto px-4 sm:px-20 md:px-4 justify-items-center lg:px-8">
-          <ZoomIn>
-            <Card
-              text={"9th Dec, 2024"}
-              image={"/img/img13.jpeg"}
-              className="scale-90 sm:scale-100 rotate-3"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"14th Nov, 2024"}
-              image={"/img/img2.jpeg"}
-              className="scale-90 sm:scale-100 -rotate-2"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"12th Dec, 2024"}
-              image={"/img/img11.jpeg"}
-              className="scale-90 sm:scale-100 rotate-3"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"2nd Dec,2024"}
-              image={"/img/img4.jpeg"}
-              className="scale-90 sm:scale-100 -rotate-3"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"9th Dec, 2024"}
-              image={"/img/img10.jpeg"}
-              className="scale-90 sm:scale-100 -rotate-3"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"23rd Nov, 2024"}
-              image={"/img/img3.jpeg"}
-              className="scale-90 sm:scale-100 rotate-2"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"14th Nov, 2024"}
-              image={"/img/img1.jpeg"}
-              className="scale-90 sm:scale-100 rotate-6"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"2nd Dec, 2024"}
-              image={"/img/img6.jpeg"}
-              className="scale-90 sm:scale-100 rotate-1"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"9th Dec, 2024"}
-              image={"/img/img8.jpeg"}
-              className="scale-90 sm:scale-100 rotate-3"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"23rd Dec, 2024"}
-              image={"/img/img12.jpeg"}
-              className="scale-90 sm:scale-100 -rotate-2"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"4th Dec, 2024"}
-              image={"/img/img7.jpeg"}
-              className="scale-90 sm:scale-100 rotate-3"
-            />
-          </ZoomIn>
-          <ZoomIn>
-            <Card
-              text={"9th Dec,2024"}
-              image={"/img/img14.jpeg"}
-              className="scale-90 sm:scale-100 -rotate-3"
-            />
-          </ZoomIn>
+          {photoList.map((card, index) => (
+            <ZoomIn key={index}>
+              <Card
+                text={card.text}
+                image={card.image}
+                className={`scale-90 sm:scale-100 ${card.rotate}`}
+              />
+            </ZoomIn>
+          ))}
         </div>
       </div>
 
@@ -313,6 +217,11 @@ export default function Home() {
       <div className="">
         <TextRevealByWord text="Just say you won't let go 🥺 🫶" className="" />
       </div>
-    </>
+
+      <div className="p-5 pb-32 bg-green-800 text-green-200 flex justify-between">
+        <div className="">Designed and Developed by <a className="underline hover:text-red-400" href="https://kcube-portfolio.vercel.app/">Kcube</a></div>
+        <div className="">Made with love ❤️</div>
+      </div>
+    </div>
   );
 }

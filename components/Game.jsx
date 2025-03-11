@@ -35,7 +35,7 @@ const questions = [
   },
   {
     question: 'What’s my favorite music genre?',
-    options: ['Pop', 'Rock', 'Jazz', 'Classical'],
+options: ['Pop', 'Rock', 'Jazz', 'Classical'],
     correctAnswer: 'Rock',
   },
   {

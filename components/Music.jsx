@@ -4,15 +4,23 @@ import { useState, useRef, useEffect } from "react";
 import { FaPlay, FaPause } from "react-icons/fa";
 import { TbPlayerTrackNextFilled } from "react-icons/tb";
 import songs from "./Songs";
+import { FaList } from "react-icons/fa6";
+import { IoShuffle } from "react-icons/io5";
+import { list } from "postcss";
+import { MdQueueMusic } from "react-icons/md";
 
 function Music() {
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [listOpen, setListOpen] = useState(false);
+  const [ModelOpen, setModelOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(0); // Store the current time
   const [shouldReset, setShouldReset] = useState(false); // Flag to reset the song
   const [isChanging, setIsChanging] = useState(false); // Flag to trigger blur effect
+  const [shuffle, setShuffle] = useState(false);
+  const [lister, setLister] = useState(false);
+  const [chord, setChord] = useState(false);
   const audioRef = useRef(null);
+  const chordRef = useRef(null);
 
   // Play or pause the audio
   const handleAudioPlayPause = () => {
@@ -32,11 +40,21 @@ function Music() {
 
   // Handle next song
   const handleNext = () => {
-    setIsChanging(true); // Trigger the blur effect
+    setIsChanging(true);
     setTimeout(() => {
-      setShouldReset(true); // Set the flag to reset the song
-      setCurrentSongIndex((prev) => (prev + 1) % songs.length);
-      setIsPlaying(true); // Auto-play the next song from the start
+      setIsPlaying(true); // Auto-play the previous song from the start
+      setShouldReset(true);
+      if (shuffle) {
+        // Play a random song
+        let randomIndex;
+        do {
+          randomIndex = Math.floor(Math.random() * songs.length);
+        } while (randomIndex === currentSongIndex); // Avoid repeating the same song
+        setCurrentSongIndex(randomIndex);
+      } else {
+        // Play the next song in sequence
+        setCurrentSongIndex((prev) => (prev + 1) % songs.length);
+      }
     }, 290); // Wait for 150ms before changing the song
   };
 
@@ -72,17 +90,54 @@ function Music() {
   }, [isChanging]);
 
   useEffect(() => {
-    if (listOpen) {
+    if (ModelOpen) {
       document.body.style.overflow = "hidden"; // Prevent scrolling
     } else {
       document.body.style.overflow = ""; // Re-enable scrolling
     }
-  
+
     // Cleanup on unmount to avoid side effects
     return () => {
-      document.body.style.overflow = ""; 
+      document.body.style.overflow = "";
     };
-  }, [listOpen]);
+  }, [ModelOpen]);
+
+  // Inside the Music component
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    const updateTime = () => {
+      setCurrentTime(audio.currentTime); // Update the current time
+    };
+
+    // Attach the event listener
+    audio.addEventListener("timeupdate", updateTime);
+
+    // Cleanup on component unmount
+    return () => {
+      audio.removeEventListener("timeupdate", updateTime);
+    };
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    const chordContainer = chordRef.current;
+
+    if (audio && chordContainer) {
+      const duration = audio.duration || 1; // Avoid division by zero
+      const scrollHeight =
+        chordContainer.scrollHeight - chordContainer.clientHeight;
+      const scrollPosition = (currentTime / duration) * scrollHeight;
+
+      // Smoothly scroll the chord container
+      chordContainer.scrollTo({
+        top: scrollPosition,
+        behavior: "smooth",
+      });
+    }
+  }, [currentTime]);
 
   return (
     <>
@@ -96,28 +151,51 @@ function Music() {
       {/* Music playlist */}
       <div
         className={`fixed inset-0 bg-black/60 p-10 z-[60] flex items-center justify-center duration-1000 ease-out ${
-          listOpen
-            ? "backdrop-blur-xl opacity-100"
+          ModelOpen
+            ? "backdrop-blur-md opacity-100"
             : "opacity-0 backdrop-blur-none pointer-events-none"
         }`}
         onClick={(e) => {
           // Check if the click is on the background (not on the modal content)
           if (e.target === e.currentTarget) {
-            setListOpen(false); // Close the playlist
+            setModelOpen(false); // Close the playlist
           }
         }}
       >
-        <div className={`w-full lg:max-w-2xl bg-black/50 rounded-[1.65rem] grid lg:grid-cols-2 overflow-hidden duration-700 ease-out ${listOpen ? "" : "blur-xl scale-75"}`}>
-          <div className="p-5">
+        <div
+          className={`w-full rounded-[2.5rem] grid overflow-hidden duration-300 ease-out ${
+            ModelOpen ? "" : "blur-xl scale-75"
+          } ${lister || chord ? "md:grid-cols-2 md:max-w-2xl" : "max-w-sm"}`}
+        >
+          <div
+            className={`p-5 bg-black/50 relative f lex flex-col items-center justify-center ${
+              chord || lister ? "hidden md:flex" : "flex"
+            }`}
+          >
             <img
               src={songs[currentSongIndex].img}
               alt={songs[currentSongIndex].title}
-              className={`w-full rounded-3xl duration-500 ${
+              className={`w-full rounded-3xl duration-500 max-h-96 max-w-96 ${
                 isPlaying ? "" : "scale-90"
               }
               ${isChanging ? "scale-95 blur-sm" : ""}`}
             />
-            <div className="text-white pt-4">
+            <img
+              src={songs[currentSongIndex].img}
+              alt={songs[currentSongIndex].title}
+              className="absolute -top-4 left-1/2 -translate-x-1/2 -z-10 max-h-96 max-w-96 p-10 blur-3xl"
+            />
+            <img
+              src={songs[currentSongIndex].img}
+              alt={songs[currentSongIndex].title}
+              className="absolute -top-4 left-1/2 -translate-x-1/2 -z-10 max-h-96 max-w-96 p-10 blur-3xl"
+            />
+            <img
+              src={songs[currentSongIndex].img}
+              alt={songs[currentSongIndex].title}
+              className="absolute -top-4 left-1/2 -translate-x-1/2 -z-10 max-h-96 max-w-96 p-10 blur-3xl"
+            />
+            <div className="text-white py-4">
               <div className="relative text-center overflow-hidden">
                 <div
                   className={`font-semibold whitespace-nowrap transition-all duration-300 ${
@@ -140,7 +218,7 @@ function Music() {
                   }`}
                   style={{
                     animation:
-                      songs[currentSongIndex].artist.length > 15
+                      songs[currentSongIndex].artist.length > 50
                         ? "marquee 5s linear infinite"
                         : "none",
                   }}
@@ -149,7 +227,31 @@ function Music() {
                 </div>
               </div>
             </div>
-            <div className="pt-4 text-5xl lg:text-4xl flex justify-center gap-5">
+            <div className="w-full">
+              <input
+                type="range"
+                min="0"
+                max={audioRef.current?.duration || 0}
+                value={currentTime}
+                onChange={(e) => {
+                  const audio = audioRef.current;
+                  if (audio) {
+                    const newTime = parseFloat(e.target.value);
+                    audio.currentTime = newTime; // Update the audio's current time
+                    setCurrentTime(newTime); // Update the state
+                  }
+                }}
+                className="w-full h-2 hover:scale-y-150 duration-300 bg-white/25 cursor-pointer appearance-none rounded-full overflow-hidden"
+                style={{
+                  background: `linear-gradient(to right, #fff ${
+                    (currentTime / (audioRef.current?.duration || 1)) * 100
+                  }%, rgba(255, 255, 255, 0.25) ${
+                    (currentTime / (audioRef.current?.duration || 1)) * 100
+                  }%)`,
+                }}
+              />
+            </div>
+            <div className="py-5 text-5xl flex justify-center gap-8">
               <button
                 onClick={handlePrevious}
                 className="duration-300 active:blur-sm"
@@ -173,16 +275,83 @@ function Music() {
                 <TbPlayerTrackNextFilled className="active:scale-50 scale-y-75 text-white duration-300" />
               </button>
             </div>
+            <div className="w-full px-5">
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                onChange={(e) => {
+                  const audio = audioRef.current;
+                  if (audio) audio.volume = parseFloat(e.target.value); // Ensure value is parsed as a float
+                }}
+                className="w-full h-2 hover:scale-y-150 duration-300 bg-white/25 cursor-pointer appearance-none rounded-full overflow-hidden"
+                style={{
+                  background: `linear-gradient(to right, #fff ${
+                    (audioRef.current?.volume || 0) * 100
+                  }%, rgba(255, 255, 255, 0.25) ${
+                    (audioRef.current?.volume || 0) * 100
+                  }%)`,
+                }}
+              />
+            </div>
+            <div className="pt-5 flex justify-between gap-5">
+              <button
+                className={`size-9 rounded-xl flex items-center justify-center duration-300 ${
+                  shuffle ? "bg-white/50 text-black" : "bg-white/10 text-white"
+                }`}
+                onClick={() => setShuffle((prev) => !prev)}
+              >
+                <IoShuffle
+                  className={` ${
+                    shuffle ? "animate-pulse text-xl" : "text-2xl"
+                  }`}
+                />
+              </button>
+              <button
+                className={`size-9 bg-white/10 flex items-center justify-center rounded-xl duration-300 text-2xl ${chord ? "bg-white/50 text-black" : "bg-white/10 text-white"}`}
+                onClick={() => {
+                  setChord(!chord);
+                  setLister(false);
+                }}
+              >
+                <MdQueueMusic />
+              </button>
+              <button
+                className={`size-9 bg-white/10 flex items-center justify-center rounded-xl duration-300 text-lg ${lister ? "bg-white/50 text-black" : "bg-white/10 text-white"}`}
+                onClick={() => {
+                  setLister(!lister);
+                  setChord(false);
+                }}
+              >
+                <FaList />
+              </button>
+            </div>
           </div>
-          <div className="relative py-3 lg:py-5 bg-black overflow-hidden">
-            <div className="h-44 py-2 lg:h-[27rem] overflow-y-auto">
-              <div className="absolute z-10 top-3 lg:top-5 left-0 w-full h-8 bg-gradient-to-b from-black -translate-y-1"></div>
-              <div className="absolute z-10 bottom-3 lg:bottom-5 left-0 w-full h-8 bg-gradient-to-t from-black translate-y-1"></div>
+          <div
+            className={`relative p-3 lg:py-5 lg:pe-5 bg-black/50 overflow-hidden ${
+              lister ? "" : "hidden"
+            }`}
+          >
+            <button
+              onClick={() => {
+                setLister(false);
+              }}
+              className="absolute bottom-6 right-6 size-8 bg-white/20 rounded-xl md:hidden z-10 text-xl text-white flex items-center justify-center"
+            >
+              <FaList />
+            </button>
+
+            <div className="p-3 h-[35rem] bg-black/20 overflow-y-auto space-y-2 rounded-3xl">
+              {/* <div className="absolute z-10 top-3 lg:top-5 left-0 w-full h-8 bg-gradient-to-b from-black/50 -translate-y-1"></div>
+              <div className="absolute z-10 bottom-3 lg:bottom-5 left-0 w-full h-8 bg-gradient-to-t from-black/50 translate-y-1"></div> */}
               {songs.map((song, index) => (
                 <div
                   key={index}
-                  className={`relative flex items-center gap-2 py-3 px-5 cursor-pointer text-neutral-500 hover:bg-neutral-900 hover:text-white duration-300 ${
-                    index === currentSongIndex ? "bg-neutral-900 text-white pointer-events-none" : ""
+                  className={`relative flex items-center gap-3 p-2 cursor-pointer text-neutral-500 hover:bg-white/10 hover:text-white rounded-full duration-100 ${
+                    index === currentSongIndex
+                      ? "bg-white/10 text-white pointer-events-none"
+                      : ""
                   }`}
                   onClick={() => {
                     setIsChanging(true);
@@ -194,7 +363,7 @@ function Music() {
                   }}
                 >
                   <div
-                    className={`absolute scale-75 top-0 right-4 flex items-center justify-center duration-500 h-full w-10 ${
+                    className={`absolute scale-75 top-0 right-2 flex items-center justify-center duration-500 h-full w-10 ${
                       index === currentSongIndex ? "opacity-100" : "opacity-0"
                     }`}
                   >
@@ -207,11 +376,35 @@ function Music() {
                   <img
                     src={song.img}
                     alt={song.title}
-                    className="w-10 h-10 rounded-full me-1"
+                    className="size-12 rounded-full"
                   />
                   <span>{song.title}</span>
                 </div>
               ))}
+            </div>
+          </div>
+          <div
+            className={`relative bg-black/50 p-3 lg:py-5 lg:pe-5 overflow-hidden ${
+              chord ? "" : "hidden"
+            }`}
+          >
+            <button
+              onClick={() => {
+                setChord(false);
+              }}
+              className="absolute bottom-6 right-6 size-8 bg-white/20 rounded-xl md:hidden z-10 text-xl text-white"
+            >
+              C
+            </button>
+            <div
+              ref={chordRef}
+              className={`chord-container h-[35rem] bg-black/20 overflow-y-scroll rounded-3xl`}
+            >
+              <img
+                src="/img/yellow_chord.png"
+                alt=""
+                className="w-full invert opacity-50"
+              />
             </div>
           </div>
         </div>
@@ -219,7 +412,7 @@ function Music() {
 
       <div className="fixed z-50 bottom-5 right-5">
         <div
-          className={`w-14 h-14 backdrop-blur-lg scale-75 hover:scale-100 text-white rounded-full hover:w-[90vw] md:hover:w-60 duration-500 relative overflow-hidden hover:ps-16 flex justify-between md:justify-center items-center px-3 group ${
+          className={`w-14 h-14 backdrop-blur-lg scale- 75 hover:scale-100 text-white rounded-full hover:w-[90vw] md:hover:w-60 duration-500 relative overflow-hidden hover:ps-16 flex justify-between md:justify-center items-center px-3 group ${
             isChanging ? "bg-black/75" : "bg-black/50"
           }`}
         >
@@ -234,7 +427,7 @@ function Music() {
               />
               <button
                 onClick={() => {
-                  setListOpen(!listOpen);
+                  setModelOpen(!ModelOpen);
                 }}
                 className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full opacity-0 hover:opacity-100 duration-300 pointer-events-none group-hover:pointer-events-auto"
               >
@@ -242,7 +435,7 @@ function Music() {
                   src="/img/airdrop.png"
                   alt=""
                   className={`size-full brightness-0 invert duration-300 p-1 ${
-                    listOpen ? "scale-75" : ""
+                    ModelOpen ? "scale-75" : ""
                   }`}
                 />
               </button>

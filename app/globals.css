@@ -9,6 +9,29 @@ nextjs-portal {
   display: none;
 }
 
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0);
+  cursor: grab;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.album-fade {
+  animation: 1s album-fade ease-in;
+}
+
+@keyframes album-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+
 @keyframes albumSpin {
   to {
       transform: rotate(360deg);

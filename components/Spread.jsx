@@ -24,7 +24,7 @@ const Spread = () => {
   }, []);
 
   return (
-    <div ref={boxRef} className="flex gap-12 pb-10">
+    <div ref={boxRef} className="flex gap-12 pb-10 relative z-10">
       <div className="spreadAppear1 flex items-center justify-center size-32 md:size-52 lg:size-64 group active:-scale-x-100 relative bg-white border-4 border-b-[20px] md:border-b-[30px] lg:border-8 lg:border-b-[40px] border-white shadow-xl hover:shadow-black/10 shadow-black/5 hover:scale-105 hover:rotate-[-7deg] duration-300 -rotate-6">
         <div className="md:text-2xl -scale-x-100 italic lg:text-3xl pointer-events-none">Kaung Khant Kyaw</div>
         
