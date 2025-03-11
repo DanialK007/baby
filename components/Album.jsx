@@ -5,7 +5,18 @@ import photoAlbum from "@/public/photoAlbum";
 import React, { useState, useEffect } from "react";
 
 // Lazy load the PhotoCard component
-const PhotoCard = dynamic(() => import("@/components/PhotoCard"), { ssr: false });
+const PhotoCard = dynamic(() => import("@/components/PhotoCard"), {
+  ssr: false,
+});
+
+const styles = [
+  "gap-5 max-w-lg mx-auto lg:gap-16",
+  "px-8 md:grid-cols-2 lg:grid-cols-2 gap-5 lg:gap-10 lg:px-10",
+  "px-8 md:grid-cols-3 lg:grid-cols-3 gap-5 lg:gap-10",
+  "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5",
+  "grid-cols-3 md:grid-cols-4 lg:grid-cols-5 md:gap-5 lg:gap-x-10 lg:gap-y-2",
+  "grid-cols-5 md:grid-cols-5 lg:grid-cols-8 md:gap-5 lg:gap-x-5 lg:gap-y-2",
+];
 
 function Album() {
   const [styleIndex, setStyleIndex] = useState(2);
@@ -67,9 +78,8 @@ function Album() {
       </div>
 
       <div
-        className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        } duration-500`}
+        className={`grid ${styles[styleIndex]}           
+             ${isVisible ? "opacity-100" : "opacity-0"} duration-500`}
       >
         {randomData.shuffledPhotos.map((photo, index) => (
           <FadeIn key={index}>
