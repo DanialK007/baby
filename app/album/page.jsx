@@ -41,7 +41,7 @@ const styles = [
   "grid-cols-5 md:grid-cols-5 lg:grid-cols-8 md:gap-5 lg:gap-x-5 lg:gap-y-2",
 ];
 
-function page() {
+function Page() {
   const [styleIndex, setStyleIndex] = useState(2); // Start with style2 (index 1)
 
   const [isVisible, setIsVisible] = useState(true);
@@ -108,9 +108,8 @@ function page() {
         } duration-500`}
       >
         {randomData.shuffledPhotos.map((photo, index) => (
-          <FadeIn>
+          <FadeIn key={index}>
             <PhotoCard
-              key={index}
               text={photo.text}
               image={photo.image}
               randomValues={randomData.randomizedData[index]}
@@ -122,4 +121,4 @@ function page() {
   );
 }
 
-export default page;
+export default Page;
