@@ -14,8 +14,8 @@ const PhotoCard = dynamic(() => import("@/components/PhotoCard"), {
 
 const styles = [
   "gap-5 max-w-lg mx-auto lg:gap-16",
-  "items-center justify-center px-8 md:grid-cols-2 lg:grid-cols-2 gap-5 lg:gap-10 lg:px-10",
-  "items-center justify-center px-8 md:grid-cols-3 lg:grid-cols-3 gap-5 lg:gap-10",
+  "md:items-center md:justify-center px-8 md:grid-cols-2 lg:grid-cols-2 gap-5 lg:gap-10 lg:px-10",
+  "md:items-center md:justify-center px-8 md:grid-cols-3 lg:grid-cols-3 gap-5 lg:gap-10",
   "items-center justify-center grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5",
   "items-center justify-center grid-cols-3 md:grid-cols-4 lg:grid-cols-5 md:gap-5 lg:gap-x-10 lg:gap-y-2",
   "items-center justify-center grid-cols-5 md:grid-cols-5 lg:grid-cols-8 md:gap-5 lg:gap-x-5 lg:gap-y-2",

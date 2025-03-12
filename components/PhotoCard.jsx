@@ -32,7 +32,7 @@ function PhotoCard({ text, image, className, randomValues, square = true }) {
             src={image}
             alt=""
             quality={50} // Reduce quality for optimization
-            className="group-active:opacity-0 duration-200 bg-pink-200 pointer-events-none min-h-20 object-cover"
+            className="group-active:opacity-0 duration-200 bg-pink-200 pointer-events-none min-h-10 object-cover"
           />
         )}
       </div>
