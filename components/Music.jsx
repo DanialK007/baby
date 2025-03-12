@@ -150,7 +150,7 @@ function Music() {
 
       {/* Music playlist */}
       <div
-        className={`fixed inset-0 bg-black/60 p-10 z-[60] flex items-center justify-center duration-1000 ease-out ${
+        className={`fixed inset-0 bg-black/60 p-10 z-[60] flex items-center justify-center duration-700 ease-out ${
           ModelOpen
             ? "backdrop-blur-md opacity-100"
             : "opacity-0 backdrop-blur-none pointer-events-none"
@@ -410,9 +410,10 @@ function Music() {
         </div>
       </div>
 
+      {/* controller  */}
       <div className="fixed z-50 bottom-5 right-5">
         <div
-          className={`w-14 h-14 backdrop-blur-lg scale- 75 hover:scale-100 text-white rounded-full hover:w-[90vw] md:hover:w-60 duration-500 relative overflow-hidden hover:ps-16 flex justify-between md:justify-center items-center px-3 group ${
+          className={`w-14 h-14 backdrop-blur-lg scale-75 hover:scale-100 text-white rounded-full hover:w-[90vw] md:hover:w-60 duration-500 relative overflow-hidden hover:ps-16 flex justify-between md:justify-center items-center px-3 group ${
             isChanging ? "bg-black/75" : "bg-black/50"
           }`}
         >

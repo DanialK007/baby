@@ -1,29 +1,40 @@
 import Image from "next/image";
 
-function PhotoCard({ text, image, className, randomValues }) {
+function PhotoCard({ text, image, className, randomValues, square = true }) {
   return (
     <div
       style={{
         transform: `rotate(${randomValues.degree}deg) translate(${randomValues.x}px, ${randomValues.y}px)`,
       }}
-      className="active:z-30"
+      className="hover:z-40 relative"
     >
       <div
-        className={`flex aspect-square hover:z-20 items-center justify-center group active:-scale-x-100 relative outline outline-neutral-100 bg-white border-4 border-b-[20px] md:border-b-[30px] lg:border-8 lg:border-b-[40px] border-white shadow-xl hover:shadow-black/10 shadow-black/5 hover:scale-105 duration-300 ${className}`}
+        className={`hover:z-20 group active:-scale-x-100 relative outline outline-neutral-100 bg-white border-4 border-b-[20px] md:border-b-[30px] lg:border-8 lg:border-b-[40px] border-white shadow-xl hover:shadow-black/10 shadow-black/5 hover:scale-105 duration-300 ${className}`}
       >
-        <div className="md:text-xl -scale-x-100 italic lg:text-xl font-da ncing">
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-active:opacity-100 duration-300 -scale-x-100 italic font-da ncing">
           {text}
         </div>
 
-        <Image
-          src={image}
-          alt=""
-          layout="fill"
-          objectFit="cover"
-          quality={20} // Reduce quality for optimization
-          priority={false} // Optional: Defer loading for non-critical images
-          className="absolute inset-0 size-full group-active:opacity-0 duration-200 bg-pink-200 pointer-events-none"
-        />
+        {square ? (
+          <div className="relative aspect-square">
+            <Image
+              src={image}
+              alt=""
+              layout="fill"
+              objectFit="cover"
+              quality={60} // Reduce quality for optimization
+              priority={false} // Optional: Defer loading for non-critical images
+              className="absolute inset-0 size-full group-active:opacity-0 duration-200 bg-pink-200 pointer-events-none"
+            />
+          </div>
+        ) : (
+          <img
+            src={image}
+            alt=""
+            quality={50} // Reduce quality for optimization
+            className="group-active:opacity-0 duration-200 bg-pink-200 pointer-events-none min-h-20 object-cover"
+          />
+        )}
       </div>
     </div>
   );
