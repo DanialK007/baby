@@ -26,7 +26,7 @@ function Album() {
   const [styleIndex, setStyleIndex] = useState(2);
   const [isVisible, setIsVisible] = useState(true);
   const [square, setSquare] = useState(true);
-  const [activeFilter, setActiveFilter] = useState('all');
+  const [activeFilter, setActiveFilter] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
   const [randomData, setRandomData] = useState({
     shuffledPhotos: [],
@@ -35,21 +35,21 @@ function Album() {
 
   useEffect(() => {
     let selectedPhotos = [];
-    
+
     switch (activeFilter) {
-      case 'all':
+      case "all":
         selectedPhotos = [...us, ...other, ...gugu, ...kkk];
         break;
-      case 'us':
+      case "us":
         selectedPhotos = [...us];
         break;
-      case 'gugu':
+      case "gugu":
         selectedPhotos = [...gugu];
         break;
-      case 'kkk':
+      case "kkk":
         selectedPhotos = [...kkk];
         break;
-      case 'other':
+      case "other":
         selectedPhotos = [...other];
         break;
       default:
@@ -123,58 +123,76 @@ function Album() {
           >
             <IoFilter />
           </button>
-          
-            <div className={`absolute right-0 top-14 bg-white/80 shadow-xl backdrop-blur-lg rounded-3xl p-2 space-y-1 min-w-32 duration-300 ${showFilters ? "" : "opacity-0 blur-md pointer-events-none"}`}>
-              <button
-                onClick={() => {
-                  setActiveFilter('all');
-                  setShowFilters(false);
-                }}
-                className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${activeFilter === 'all' ? 'bg-black/10' : ''}`}
-              >
-                All Photos
-              </button>
-              <button
-                onClick={() => {
-                  setActiveFilter('us');
-                  setShowFilters(false);
-                }}
-                className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${activeFilter === 'gugu' ? 'bg-black/10' : ''}`}
-              >
-                Couple
-              </button>
-              <button
-                onClick={() => {
-                  setActiveFilter('gugu');
-                  setShowFilters(false);
-                }}
-                className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${activeFilter === 'gugu' ? 'bg-black/10' : ''}`}
-              >
-                Gugu
-              </button>
-              <button
-                onClick={() => {
-                  setActiveFilter('kkk');
-                  setShowFilters(false);
-                }}
-                className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${activeFilter === 'kkk' ? 'bg-black/10' : ''}`}
-              >
-                Kcube
-              </button>
-              <button
-                onClick={() => {
-                  setActiveFilter('other');
-                  setShowFilters(false);
-                }}
-                className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${activeFilter === 'other' ? 'bg-black/10' : ''}`}
-              >
-                Others
-              </button>
-            </div>
+
+          <div
+            className={`absolute right-0 top-14 bg-white/80 shadow-xl backdrop-blur-lg rounded-3xl p-2 space-y-1 min-w-32 duration-300 ${
+              showFilters ? "" : "opacity-0 blur-md pointer-events-none"
+            }`}
+          >
+            <button
+              onClick={() => {
+                setActiveFilter("all");
+                setShowFilters(false);
+              }}
+              className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${
+                activeFilter === "all" ? "bg-black/10" : ""
+              }`}
+            >
+              All Photos
+            </button>
+            <button
+              onClick={() => {
+                setActiveFilter("us");
+                setShowFilters(false);
+              }}
+              className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${
+                activeFilter === "gugu" ? "bg-black/10" : ""
+              }`}
+            >
+              Couple
+            </button>
+            <button
+              onClick={() => {
+                setActiveFilter("gugu");
+                setShowFilters(false);
+              }}
+              className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${
+                activeFilter === "gugu" ? "bg-black/10" : ""
+              }`}
+            >
+              Gugu
+            </button>
+            <button
+              onClick={() => {
+                setActiveFilter("kkk");
+                setShowFilters(false);
+              }}
+              className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${
+                activeFilter === "kkk" ? "bg-black/10" : ""
+              }`}
+            >
+              Kcube
+            </button>
+            <button
+              onClick={() => {
+                setActiveFilter("other");
+                setShowFilters(false);
+              }}
+              className={`w-full text-left px-3 py-2 rounded-full hover:bg-black/5 ${
+                activeFilter === "other" ? "bg-black/10" : ""
+              }`}
+            >
+              Others
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className={`grid ${styles[styleIndex]} ${isVisible ? "opacity-100" : "opacity-0"} duration-500`}>
+      <div
+        className={`grid ${styles[styleIndex]} ${
+          isVisible ? "opacity-100" : "opacity-0"
+        } duration-500`}
+      >
         {randomData.shuffledPhotos.map((photo, index) => (
           <FadeIn key={index}>
             <PhotoCard
